@@ -3,11 +3,12 @@ NAME = ex01
 SRC = main.cpp Animal.cpp Cat.cpp Dog.cpp Brain.cpp
 
 OBJS = $(SRC:.cpp=.o)
+DEPS = $(OBJS:.o=.d)
 
 CXX = c++
-CXXFLAGS = -Wall -Werror -Wextra -std=c++98
+CXXFLAGS = -Wall -Werror -Wextra -std=c++98 -MMD -MP -g
 RM = rm -fr
-INCLUDE = -Iinclude/ 
+INCLUDE = -Iinclude/
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) $(INCLUDE) -c $< -o $@
@@ -15,10 +16,12 @@ INCLUDE = -Iinclude/
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
+-include $(DEPS)
+
 all: $(NAME)
 
 clean:
-	$(RM) $(OBJS)
+	$(RM) $(OBJS) $(DEPS)
 
 fclean: clean
 	$(RM) $(NAME)
